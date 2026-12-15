@@ -1,0 +1,121 @@
+
+-- Lesson 04: Aggregate Functions
+-- Database: PostgreSQL
+-- Table: employees
+
+-- Exercise 1: Count all employees
+SELECT COUNT(*) AS total_employees
+FROM employees;
+
+
+-- Exercise 2: Calculate total salary
+SELECT SUM(salary) AS total_salary
+FROM employees;
+
+
+-- Exercise 3: Calculate average salary rounded to two decimals
+SELECT ROUND(AVG(salary), 2) AS average_salary
+FROM employees;
+
+
+-- Exercise 4: Find minimum and maximum salaries
+SELECT MIN(salary) AS min_salary,
+       MAX(salary) AS max_salary
+FROM employees;
+
+
+-- Exercise 5: Count unique departments
+SELECT COUNT(DISTINCT department) AS department_count
+FROM employees;
+
+
+-- Exercise 6: Count Finance employees
+SELECT COUNT(*) AS finance_employee_count
+FROM employees
+WHERE department = 'Finance';
+
+
+-- Exercise 7: Calculate total HR salary
+SELECT SUM(salary) AS total_hr_salary
+FROM employees
+WHERE department = 'HR';
+
+
+-- Exercise 8: Calculate average salary above 60000
+SELECT AVG(salary) AS average_salary
+FROM employees
+WHERE salary > 60000;
+
+
+-- Exercise 9: Find the earliest hire date
+SELECT MIN(hire_date) AS earliest_hire_date
+FROM employees;
+
+
+-- Exercise 10: Analyze employees hired in 2022 or later
+SELECT COUNT(*) AS employee_count,
+       AVG(salary) AS average_salary
+FROM employees
+WHERE hire_date >= '2022-01-01';
+
+
+-- Exercise 11: Combine aggregate functions and filters
+SELECT SUM(salary) AS total_salary
+FROM employees
+WHERE department IN ('IT', 'Finance')
+    AND salary BETWEEN 55000 AND 75000;
+
+
+-- Exercise 12: Calculate salary range
+SELECT MAX(salary) - MIN(salary) AS salary_range
+FROM employees;
+
+
+-- Additional Practice 1: Find the latest hire date
+SELECT MAX(hire_date) AS latest_hire_date
+FROM employees;
+
+
+-- Additional Practice 2: Calculate average salary using OR
+SELECT AVG(salary) AS average_salary
+FROM employees
+WHERE department = 'IT' OR department = 'HR';
+
+
+-- Additional Practice 3: Practice AND and OR precedence
+SELECT COUNT(*) AS employee_count
+FROM employees
+WHERE (department = 'IT' OR department = 'Finance')
+    AND salary > 70000;
+
+
+-- Additional Practice 4: Calculate total salary by hire date
+SELECT SUM(salary) AS total_salary
+FROM employees
+WHERE hire_date >= '2023-01-01';
+
+
+-- Additional Practice 5: Calculate Finance salary range
+SELECT MAX(salary) - MIN(salary) AS finance_salary_range
+FROM employees
+WHERE department = 'Finance';
+
+
+-- Additional Practice 6: Compare COUNT methods
+SELECT COUNT(*) AS total_rows,
+       COUNT(salary) AS non_null_salaries,
+       COUNT(DISTINCT department) AS unique_departments
+FROM employees;
+
+
+-- Additional Practice 7: Aggregate functions on empty results
+SELECT COUNT(*) AS employee_count,
+       SUM(salary) AS total_salary
+FROM employees
+WHERE salary > 100000;
+
+
+-- Additional Practice 8: Count departments after filtering
+SELECT COUNT(DISTINCT department) AS department_count
+FROM employees
+WHERE salary > 60000;
